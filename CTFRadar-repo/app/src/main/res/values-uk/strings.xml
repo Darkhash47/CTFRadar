@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small_name">CTF Radar · міні</string>
+    <string name="widget_list_name">CTF Radar · список</string>
+    <string name="widget_desc">Найближчий обраний CTF з відліком</string>
+    <string name="widget_small_desc">Відлік до найближчого обраного CTF</string>
+    <string name="widget_list_desc">Обрані CTF: найближчий і ще три</string>
+</resources>

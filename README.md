@@ -96,6 +96,14 @@ To add one: long-press an empty spot on the home screen → **Widgets** → **CT
   <img src="docs/screens.png" alt="CTF Radar in dark and light themes" width="720">
 </p>
 
+## // Themes
+
+<p align="center">
+  <img src="docs/themes.png" alt="CTF Radar color themes" width="100%">
+</p>
+
+Light, Dark and six ready-made themes: Terminal, Amber, Neon, Ice, Paper and Ruby. You can also build your own theme in Settings: pick the background, text and accent colors or type any HEX code, check the live preview and save it.
+
 ## // How it works
 
 - Data: the public API `ctftime.org/api/v1/events/`

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">CTF Radar</string>
-    <string name="widget_small_name">CTF Radar · mini</string>
-    <string name="widget_list_name">CTF Radar · list</string>
-    <string name="widget_desc">Nearest saved CTF with a live countdown</string>
-    <string name="widget_small_desc">Countdown to the nearest saved CTF</string>
-    <string name="widget_list_desc">Saved CTFs: the nearest one and three more</string>
-</resources>

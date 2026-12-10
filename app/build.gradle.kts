@@ -15,20 +15,25 @@ android {
         versionName = "3.1"
     }
 
-    // Fixed key so every new build installs over the old one without uninstalling
+    // Release key comes from GitHub secrets (see .github/workflows/build.yml).
+    // Local builds without these variables fall back to the standard debug key.
+    val releaseKeystore = System.getenv("KEYSTORE_FILE")
     signingConfigs {
-        getByName("debug") {
-            storeFile = file("debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+        create("release") {
+            if (releaseKeystore != null) {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
         }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (releaseKeystore != null) signingConfigs.getByName("release")
+            else signingConfigs.getByName("debug")
         }
     }
 

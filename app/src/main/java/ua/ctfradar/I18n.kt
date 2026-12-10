@@ -207,10 +207,11 @@ object L {
 
         "widget" to listOf("Виджет", "Віджет", "Widget"),
         "widget_hint" to listOf(
-            "Есть три виджета: мини (2×1), обычный (4×2) и список (4×3). Они показывают избранные CTF, а если избранных нет, то ближайшие. Чтобы добавить: долгое нажатие на пустом месте главного экрана, затем «Виджеты» и CTF Radar.",
-            "Є три віджети: міні (2×1), звичайний (4×2) і список (4×3). Вони показують обрані CTF, а якщо обраних немає, то найближчі. Щоб додати: довге натискання на порожньому місці головного екрана, потім «Віджети» і CTF Radar.",
-            "There are three widgets: mini (2×1), regular (4×2) and list (4×3). They show your saved CTFs, or the nearest ones if nothing is saved. To add one, long-press an empty spot on the home screen, then Widgets and CTF Radar."
+            "Есть три виджета: мини (2×1), обычный (4×2) и список (4×3). Они показывают избранные CTF по очереди старта, а если избранных нет, то ближайшие. Растяните виджет, чтобы видеть больше строк. Чтобы добавить: долгое нажатие на пустом месте главного экрана, затем «Виджеты» и CTF Radar.",
+            "Є три віджети: міні (2×1), звичайний (4×2) і список (4×3). Вони показують обрані CTF у черзі за часом старту, а якщо обраних немає, то найближчі. Розтягніть віджет, щоб бачити більше рядків. Щоб додати: довге натискання на порожньому місці головного екрана, потім «Віджети» і CTF Radar.",
+            "There are three widgets: mini (2×1), regular (4×2) and list (4×3). They show your saved CTFs in order of start time, or the nearest ones if nothing is saved. Resize a widget to see more rows. To add one, long-press an empty spot on the home screen, then Widgets and CTF Radar."
         ),
+        "w_more" to listOf("+ ещё %d в очереди", "+ ще %d у черзі", "+ %d more in queue"),
         "w_empty" to listOf("Нет предстоящих CTF", "Немає майбутніх CTF", "No upcoming CTFs"),
         "tip" to listOf(
             "Долгое нажатие на соревнование открывает быстрые действия. Потяните список вниз, чтобы обновить.",

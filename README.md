@@ -22,6 +22,14 @@
 
 The app has no backend, no ads and no trackers. Data is loaded directly from the public CTFtime API, and the last downloaded schedule is stored on the phone, so it also works offline.
 
+## // What's new in 3.2
+
+- Widgets now show your saved events as a queue, in order of start time
+- The regular widget lists the next saved events below the main one; resize it to see more rows
+- The list widget shows up to four next events and a "+ N more" line when the queue is longer
+- The mini widget shows your place in the queue, for example 1/3
+- Widgets refresh the moment an event starts or ends
+
 ## // Download
 
 1. Open the [latest release](https://github.com/Darkhash47/CTFRadar/releases/latest).
@@ -47,7 +55,7 @@ New versions install over old ones. Saved events and settings are kept.
 
 **Every day**
 - Reminders for saved events: 1 day before, 1 hour before, at start
-- Three home screen widgets
+- Three home screen widgets that show your saved events as a queue
 - Add to calendar in one tap
 - Share: a ready-made message with dates and links for Telegram
 - Long-press an event for quick actions (save, calendar, copy link, hide)
@@ -65,18 +73,18 @@ New versions install over old ones. Saved events and settings are kept.
 
 | Widget | Size | What it shows |
 |---|---|---|
-| CTF Radar · mini | 2×1 | Countdown to the nearest saved CTF |
-| CTF Radar | 4×2 | The nearest saved CTF, a large countdown, a ticking timer, date and format |
-| CTF Radar · list | 4×3 | The nearest saved CTF and the next three |
+| CTF Radar · mini | 2×1 | Countdown to the first saved CTF and its place in the queue |
+| CTF Radar | 4×2 | The first saved CTF with a large countdown and a ticking timer, then the next ones as far as the height allows |
+| CTF Radar · list | 4×3 | The first saved CTF and up to four next ones |
 
-If nothing is saved, the widgets show the nearest upcoming events.
+Saved events are shown as a queue in order of start time. If nothing is saved, the widgets show all upcoming events in the same order.
 
 To add one: long-press an empty spot on the home screen → **Widgets** → **CTF Radar**.
 
 ## // Screenshots
 
 <p align="center">
-  <img src="docs/screens.png" alt="CTF Radar screenshots" width="420">
+  <img src="docs/screens.png" alt="CTF Radar in dark and light themes" width="720">
 </p>
 
 ## // How it works
@@ -131,4 +139,4 @@ Ideas and bug reports: open an [Issue](https://github.com/Darkhash47/CTFRadar/is
 
 © 2026 Sen_txl (Darkhash47)
 
-Event data is provided by [CTFtime.org](https://ctftime.org). The Tiny5 and JetBrains Mono fonts are distributed under the SIL Open Font License 1.1 ([FONTS-LICENSE.txt](FONTS-LICENSE.txt)).
+Event data is provided by [CTFtime.org](https://ctftime.org). The Tiny5 and JetBrains Mono fonts are distributed under the SIL Open Font License 1.1 ([docs/FONTS-LICENSE.txt](docs/FONTS-LICENSE.txt)).

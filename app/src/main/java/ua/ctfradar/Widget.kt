@@ -165,7 +165,7 @@ object Widget {
 
     fun build(ctx: Context, kind: Kind, options: Bundle? = null): RemoteViews {
         L.lang = Store.lang(ctx)
-        val pal = Pal(Store.isDark(ctx))
+        val pal = Store.palette(ctx)
         val rv = RemoteViews(ctx.packageName, layoutFor(kind))
         rv.setInt(R.id.w_root, "setBackgroundColor", pal.bg)
         rv.setTextColor(R.id.w_label, pal.fg3)
@@ -208,7 +208,7 @@ object Widget {
 
         val target = if (live) e.finish else e.start
         val left = Duration.between(now, target)
-        rv.setImageViewBitmap(R.id.w_count, pixelBitmap(ctx, short(left), pal.fg, pixelSize))
+        rv.setImageViewBitmap(R.id.w_count, pixelBitmap(ctx, short(left), pal.accent, pixelSize))
         rv.setTextViewText(R.id.w_title, e.title)
 
         if (kind != Kind.SMALL) {

@@ -69,17 +69,6 @@ sealed class Row {
     class Empty(val icon: Int, val title: String, val sub: String, val retry: Boolean) : Row()
 }
 
-/** Theme colors. */
-class Pal(val dark: Boolean) {
-    val bg = if (dark) 0xFF0A0A0A.toInt() else 0xFFF5F5F3.toInt()
-    val fg = if (dark) 0xFFF2F2F2.toInt() else 0xFF0A0A0A.toInt()
-    val fg2 = if (dark) 0xFFA3A3A3.toInt() else 0xFF4D4D4D.toInt()
-    val fg3 = if (dark) 0xFF6B6B6B.toInt() else 0xFF8C8C8C.toInt()
-    val line = if (dark) 0xFF333333.toInt() else 0xFFC9C9C4.toInt()
-    val ripple = if (dark) 0x22FFFFFF else 0x16000000
-    val scrim = if (dark) 0xB3000000.toInt() else 0x66000000
-    val live = 0xFFFF3B30.toInt()
-}
 
 /** 1dp dashed separator, horizontal or vertical. */
 class DashedLine(ctx: Context, private val vertical: Boolean, color: Int) : View(ctx) {
@@ -258,10 +247,10 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(16), 0, dp(14), 0)
-            background = pressable(if (filled) box(p.fg) else box(p.bg, p.fg))
+            background = pressable(if (filled) box(p.accent) else box(p.bg, p.fg))
             isClickable = true
             setOnClickListener { onClick() }
-            val c = if (filled) p.bg else p.fg
+            val c = if (filled) p.onAccent else p.fg
             addView(mono(12.5f, c, true).apply {
                 text = label
                 maxLines = 1
@@ -283,7 +272,7 @@ class MainActivity : Activity() {
                     orientation = LinearLayout.VERTICAL
                     gravity = Gravity.CENTER_HORIZONTAL
                 }
-                val n = text(sizeSp, p.fg, tfPixel).apply {
+                val n = text(sizeSp, p.accent, tfPixel).apply {
                     text = "00"
                     gravity = Gravity.CENTER
                 }
@@ -317,7 +306,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         L.lang = Store.lang(this)
-        p = Pal(Store.isDark(this))
+        p = Store.palette(this)
         tfPixel = resources.getFont(R.font.tiny5)
         tfMono = resources.getFont(R.font.jbmono)
         tfMonoMed = resources.getFont(R.font.jbmono_medium)
@@ -477,7 +466,7 @@ class MainActivity : Activity() {
             setLineSpacing(dpf(2f), 1f)
         }
         heroBox.addView(heroTitle, llp(MATCH, WRAP).apply { topMargin = dp(14) })
-        heroBox.addView(View(this).apply { setBackgroundColor(p.fg) }, llp(dp(28), dp(2)).apply { topMargin = dp(12) })
+        heroBox.addView(View(this).apply { setBackgroundColor(p.accent) }, llp(dp(28), dp(2)).apply { topMargin = dp(12) })
         heroMeta = mono(11f, p.fg2).apply { setLineSpacing(dpf(4f), 1f) }
         heroBox.addView(heroMeta, llp(MATCH, WRAP).apply { topMargin = dp(14) })
         heroCountdown = Countdown(big(34f))
@@ -506,7 +495,7 @@ class MainActivity : Activity() {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER_HORIZONTAL
             }
-            val n = text(big(32f), p.fg, tfPixel).apply {
+            val n = text(big(32f), p.accent, tfPixel).apply {
                 text = "0"
                 gravity = Gravity.CENTER
             }
@@ -551,7 +540,7 @@ class MainActivity : Activity() {
             }
             val dots = ArrayList<View>()
             for (j in 0 until 3) {
-                val d = square(p.fg)
+                val d = square(p.accent)
                 dots.add(d)
                 dotsRow.addView(d, llp(dp(4), dp(4)).apply { leftMargin = dp(1); rightMargin = dp(1) })
             }
@@ -619,9 +608,9 @@ class MainActivity : Activity() {
             setOnClickListener { showFilters() }
         }
         filterBtn.addView(icon(R.drawable.ic_filter, p.fg), FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
-        filterBadge = text(10f, p.bg, tfMonoMed).apply {
+        filterBadge = text(10f, p.onAccent, tfMonoMed).apply {
             gravity = Gravity.CENTER
-            background = box(p.fg)
+            background = box(p.accent)
         }
         filterBtn.addView(filterBadge, FrameLayout.LayoutParams(dp(16), dp(16), Gravity.TOP or Gravity.END).apply {
             topMargin = dp(4); rightMargin = dp(4)
@@ -655,7 +644,7 @@ class MainActivity : Activity() {
                 isAllCaps = false
                 setPadding(0, dp(14), 0, dp(10))
             }
-            val underline = View(this).apply { setBackgroundColor(p.fg) }
+            val underline = View(this).apply { setBackgroundColor(p.accent) }
             t.addView(label)
             t.addView(underline, llp(MATCH, dp(2)))
             tabs[m] = Pair(label, underline)
@@ -977,12 +966,12 @@ class MainActivity : Activity() {
         for (c in dayCells) {
             val n = upcoming.count { activeOn(it, c.date) }
             val sel = c.date == selectedDay
-            c.root.background = pressable(if (sel) box(p.fg) else null)
-            c.num.setTextColor(if (sel) p.bg else if (n == 0) p.fg3 else p.fg)
-            c.wd.setTextColor(if (sel) p.bg else p.fg3)
+            c.root.background = pressable(if (sel) box(p.accent) else null)
+            c.num.setTextColor(if (sel) p.onAccent else if (n == 0) p.fg3 else p.fg)
+            c.wd.setTextColor(if (sel) p.onAccent else p.fg3)
             c.dots.forEachIndexed { i, d ->
                 d.visibility = if (i < n) View.VISIBLE else View.GONE
-                d.background = box(if (sel) p.bg else p.fg)
+                d.background = box(if (sel) p.onAccent else p.accent)
             }
         }
 
@@ -1321,9 +1310,9 @@ class MainActivity : Activity() {
             ellipsize = TextUtils.TruncateAt.END
         }
         foot.addView(status, llp(0, WRAP, 1f))
-        val top = mono(9.5f, p.bg, true).apply {
+        val top = mono(9.5f, p.onAccent, true).apply {
             text = "TOP"
-            background = box(p.fg)
+            background = box(p.accent)
             setPadding(dp(5), dp(2), dp(5), dp(2))
         }
         foot.addView(top, llp(WRAP, WRAP).apply { rightMargin = dp(8) })
@@ -1452,8 +1441,8 @@ class MainActivity : Activity() {
             setOnClickListener { onClick(it) }
         }
         r.addView(text(16f, p.fg, tfSans).apply { text = label }, llp(0, WRAP, 1f))
-        val mark = FrameLayout(this).apply { background = box(p.bg, if (selected) p.fg else p.line) }
-        if (selected) mark.addView(square(p.fg), FrameLayout.LayoutParams(dp(8), dp(8), Gravity.CENTER))
+        val mark = FrameLayout(this).apply { background = box(p.bg, if (selected) p.accent else p.line) }
+        if (selected) mark.addView(square(p.accent), FrameLayout.LayoutParams(dp(8), dp(8), Gravity.CENTER))
         r.addView(mark, llp(dp(18), dp(18)))
         c.addView(r, llp(MATCH, dp(52)))
     }
@@ -1467,8 +1456,8 @@ class MainActivity : Activity() {
         val views = ArrayList<TextView>()
         fun paint(sel: Int) {
             views.forEachIndexed { i, v ->
-                v.background = pressable(if (i == sel) box(p.fg) else box(p.bg, p.line))
-                v.setTextColor(if (i == sel) p.bg else p.fg)
+                v.background = pressable(if (i == sel) box(p.accent) else box(p.bg, p.line))
+                v.setTextColor(if (i == sel) p.onAccent else p.fg)
             }
         }
         options.forEachIndexed { i, o ->
@@ -1524,9 +1513,9 @@ class MainActivity : Activity() {
                     else -> placeLine(e)
                 }
             })
-            if (e.weight >= 50) lbl.addView(mono(9.5f, p.bg, true).apply {
+            if (e.weight >= 50) lbl.addView(mono(9.5f, p.onAccent, true).apply {
                 text = "TOP"
-                background = box(p.fg)
+                background = box(p.accent)
                 setPadding(dp(5), dp(2), dp(5), dp(2))
             }, llp(WRAP, WRAP).apply { leftMargin = dp(10) })
             head.addView(lbl)
@@ -1534,7 +1523,7 @@ class MainActivity : Activity() {
                 text = e.title
                 setLineSpacing(dpf(3f), 1f)
             }, llp(MATCH, WRAP).apply { topMargin = dp(14) })
-            head.addView(View(this).apply { setBackgroundColor(p.fg) }, llp(dp(28), dp(2)).apply { topMargin = dp(14) })
+            head.addView(View(this).apply { setBackgroundColor(p.accent) }, llp(dp(28), dp(2)).apply { topMargin = dp(14) })
 
             if (ended) {
                 head.addView(mono(11.5f, p.fg2, true).apply { text = statusText(e, now) },
@@ -1705,9 +1694,9 @@ class MainActivity : Activity() {
                     render()
                 }
             }, llp(0, dp(50), 1f).apply { rightMargin = dp(10) })
-            applyBtn = mono(12.5f, p.bg, true).apply {
+            applyBtn = mono(12.5f, p.onAccent, true).apply {
                 gravity = Gravity.CENTER
-                background = pressable(box(p.fg))
+                background = pressable(box(p.accent))
                 isClickable = true
                 setOnClickListener {
                     fFormat = nf; fWeight = nw; fLength = nl; fAccess = na; fSort = ns
@@ -1739,7 +1728,7 @@ class MainActivity : Activity() {
             setBackgroundColor(p.bg)
             setPadding(0, 0, 0, dp(16))
         }
-        sheet.addView(View(this).apply { setBackgroundColor(p.fg) }, llp(MATCH, dp(2)))
+        sheet.addView(View(this).apply { setBackgroundColor(p.accent) }, llp(MATCH, dp(2)))
         val head = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(18), dp(20), dp(14))
@@ -1811,17 +1800,50 @@ class MainActivity : Activity() {
         hideKeyboard()
         val dialog = page(L.t("settings"), emptyList()) { c, d ->
             sectionTitle(c, L.t("theme"))
-            val theme = prefs.getInt("theme", 0)
-            listOf("theme_system", "theme_light", "theme_dark").forEachIndexed { i, key ->
-                optionRow(c, L.t(key), theme == i) {
-                    if (theme != i) {
-                        prefs.edit().putInt("theme", i).apply()
-                        Widget.updateAll(this)
-                        d.dismiss()
-                        recreate()
-                    }
-                }
+            val theme = Store.theme(this)
+            fun applyTheme(value: Int) {
+                if (theme == value) return
+                prefs.edit().putInt("theme", value).apply()
+                Widget.updateAll(this)
+                d.dismiss()
+                recreate()
             }
+            listOf(Themes.SYSTEM to "theme_system", Themes.LIGHT to "theme_light", Themes.DARK to "theme_dark")
+                .forEach { (value, key) -> optionRow(c, L.t(key), theme == value) { applyTheme(value) } }
+
+            c.addView(mono(10.5f, p.fg3).apply {
+                text = L.t("th_presets")
+                setPadding(dp(20), dp(18), dp(20), dp(10))
+            })
+            val presetRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(dp(20), 0, dp(12), 0)
+            }
+            Themes.presets.forEachIndexed { i, preset ->
+                val value = Themes.PRESET_BASE + i
+                presetRow.addView(themeCard(preset.pal(), L.t(preset.key), theme == value) { applyTheme(value) },
+                    llp(dp(112), dp(84)).apply { rightMargin = dp(10) })
+            }
+            val (cbg, cfg, cac) = Store.customColors(this)
+            presetRow.addView(themeCard(Pal(cbg, cfg ?: Pal.autoText(cbg), cac), L.t("th_custom"), theme == Themes.CUSTOM) {
+                showThemeEditor(d)
+            }, llp(dp(112), dp(84)).apply { rightMargin = dp(10) })
+            c.addView(HorizontalScrollView(this).apply {
+                isHorizontalScrollBarEnabled = false
+                overScrollMode = View.OVER_SCROLL_NEVER
+                addView(presetRow)
+            })
+            val editRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(20), dp(14), dp(20), dp(14))
+                background = pressable(null)
+                isClickable = true
+                setOnClickListener { showThemeEditor(d) }
+            }
+            editRow.addView(text(16f, p.fg, tfSans).apply { text = L.t("th_edit") }, llp(0, WRAP, 1f))
+            editRow.addView(icon(R.drawable.ic_arrow, p.fg2), llp(dp(18), dp(18)))
+            c.addView(editRow, llp(MATCH, WRAP).apply { topMargin = dp(6) })
 
             sectionTitle(c, L.t("language"))
             L.names.forEachIndexed { i, name ->
@@ -1861,8 +1883,8 @@ class MainActivity : Activity() {
                 Thread { Reminders.reschedule(this) }.start()
                 val mark = (v as LinearLayout).getChildAt(1) as FrameLayout
                 mark.removeAllViews()
-                mark.background = box(p.bg, if (on) p.fg else p.line)
-                if (on) mark.addView(square(p.fg), FrameLayout.LayoutParams(dp(8), dp(8), Gravity.CENTER))
+                mark.background = box(p.bg, if (on) p.accent else p.line)
+                if (on) mark.addView(square(p.accent), FrameLayout.LayoutParams(dp(8), dp(8), Gravity.CENTER))
                 buildLeads()
             }
             c.addView(leadsBox)
@@ -1961,8 +1983,8 @@ class MainActivity : Activity() {
                 setOnClickListener { openUrl(Author.URL) }
             }
             ar.addView(FrameLayout(this).apply {
-                background = box(p.fg)
-                addView(text(big(18f), p.bg, tfPixel).apply {
+                background = box(p.accent)
+                addView(text(big(18f), p.onAccent, tfPixel).apply {
                     text = "S"
                     gravity = Gravity.CENTER
                 }, FrameLayout.LayoutParams(MATCH, MATCH))
@@ -1980,6 +2002,244 @@ class MainActivity : Activity() {
             ar.addView(at, llp(0, WRAP, 1f))
             ar.addView(icon(R.drawable.ic_arrow, p.fg2), llp(dp(18), dp(18)))
             c.addView(ar)
+        }
+        dialog.show()
+    }
+
+    // ------------------------------------------------------------
+    // Themes
+    // ------------------------------------------------------------
+
+    /** Small card that shows a theme in its own colors. */
+    private fun themeCard(pal: Pal, name: String, selected: Boolean, onClick: () -> Unit): View {
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(10), dp(10), dp(10), dp(8))
+            background = RippleDrawable(ColorStateList.valueOf(pal.ripple),
+                GradientDrawable().apply {
+                    setColor(pal.bg)
+                    setStroke(dp(if (selected) 2 else 1), if (selected) p.accent else p.line)
+                }, ColorDrawable(Color.WHITE))
+            isClickable = true
+            setOnClickListener { onClick() }
+        }
+        val top = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        top.addView(View(this).apply { background = box(pal.accent) }, llp(dp(12), dp(12)))
+        top.addView(text(15f, pal.accent, tfPixel).apply {
+            text = "00:42"
+            setPadding(dp(8), 0, 0, 0)
+        })
+        card.addView(top)
+        card.addView(View(this).apply { setBackgroundColor(pal.fg2) }, llp(dp(52), dp(2)).apply { topMargin = dp(10) })
+        card.addView(View(this).apply { setBackgroundColor(pal.fg3) }, llp(dp(34), dp(2)).apply { topMargin = dp(5) })
+        card.addView(View(this), llp(1, 0, 1f))
+        card.addView(text(10f, pal.fg, tfMonoMed).apply {
+            text = name.uppercase(L.locale)
+            maxLines = 1
+            ellipsize = TextUtils.TruncateAt.END
+        })
+        return card
+    }
+
+    /** Mini version of the main screen in the given colors. */
+    private fun themePreview(pal: Pal): View {
+        val v = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable().apply {
+                setColor(pal.bg)
+                setStroke(dp(1), pal.line)
+            }
+            setPadding(dp(18), dp(16), dp(18), dp(18))
+        }
+        v.addView(text(18f, pal.fg, tfPixel).apply { text = "CTF RADAR" })
+        v.addView(DashedLine(this, false, pal.line), llp(MATCH, dp(1)).apply { topMargin = dp(12) })
+        v.addView(mono(10f, pal.fg3, true).apply {
+            text = L.t("next_up") + " · " + L.t("to_start")
+            setPadding(0, dp(14), 0, 0)
+        })
+        v.addView(text(19f, pal.fg, tfSansMed).apply {
+            text = "niteCTF 2026"
+            setPadding(0, dp(8), 0, 0)
+        })
+        v.addView(View(this).apply { setBackgroundColor(pal.accent) }, llp(dp(24), dp(2)).apply { topMargin = dp(8) })
+        v.addView(mono(10f, pal.fg2).apply {
+            text = L.t("online") + " · Jeopardy · 48" + L.t("u_h")
+            setPadding(0, dp(10), 0, 0)
+        })
+        val cd = SpannableStringBuilder("00:17:47:56")
+        for (i in listOf(2, 5, 8)) cd.setSpan(ForegroundColorSpan(pal.fg3), i, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        v.addView(text(30f, pal.accent, tfPixel).apply {
+            text = cd
+            setPadding(0, dp(12), 0, 0)
+        })
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        row.addView(mono(11f, pal.onAccent, true).apply {
+            text = L.t("more")
+            gravity = Gravity.CENTER
+            background = box(pal.accent)
+            setPadding(dp(14), dp(9), dp(14), dp(9))
+        })
+        row.addView(mono(11f, pal.fg, true).apply {
+            text = L.t("tab_all").uppercase(L.locale)
+            setPadding(dp(18), 0, 0, 0)
+        })
+        row.addView(mono(11f, pal.fg3, true).apply {
+            text = L.t("tab_fav").uppercase(L.locale)
+            setPadding(dp(14), 0, 0, 0)
+        })
+        row.addView(mono(9f, pal.onAccent, true).apply {
+            text = "TOP"
+            background = box(pal.accent)
+            setPadding(dp(5), dp(2), dp(5), dp(2))
+        }, llp(WRAP, WRAP).apply { leftMargin = dp(14) })
+        v.addView(row, llp(MATCH, WRAP).apply { topMargin = dp(16) })
+        return v
+    }
+
+    /** Editor for the custom theme with a live preview. */
+    private fun showThemeEditor(settings: Dialog) {
+        val saved = Store.customColors(this)
+        var bg = saved.first
+        var fg: Int? = saved.second
+        var accent = saved.third
+
+        val dialog = page(L.t("th_custom"), emptyList()) { c, d ->
+            val previewBox = FrameLayout(this)
+            c.addView(previewBox, llp(MATCH, WRAP).apply {
+                leftMargin = dp(20); rightMargin = dp(20); topMargin = dp(20)
+            })
+            val warn = text(13f, p.live, tfSans).apply {
+                text = L.t("th_low")
+                setPadding(dp(20), dp(10), dp(20), 0)
+                visibility = View.GONE
+            }
+            c.addView(warn)
+
+            fun refresh() {
+                val pal = Pal(bg, fg ?: Pal.autoText(bg), accent)
+                previewBox.removeAllViews()
+                previewBox.addView(themePreview(pal))
+                warn.visibility = if (Pal.contrast(pal.fg, pal.bg) < 3.0) View.VISIBLE else View.GONE
+            }
+
+            /** One color row: swatches (null means auto) plus a HEX field. */
+            fun colorRow(title: String, colors: List<Int?>, current: () -> Int?, pick: (Int?) -> Unit) {
+                sectionTitle(c, title)
+                val row = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    setPadding(dp(20), dp(14), dp(12), dp(4))
+                }
+                val views = ArrayList<Pair<FrameLayout, Int?>>()
+                lateinit var hexField: EditText
+                fun paint() {
+                    val cur = current()
+                    for ((v, col) in views) {
+                        val sel = col == cur
+                        val fill = col ?: p.bg
+                        v.background = GradientDrawable().apply {
+                            setColor(fill)
+                            setStroke(dp(if (sel) 3 else 1), if (sel) p.accent else p.line)
+                        }
+                    }
+                }
+                for (col in colors) {
+                    val sw = FrameLayout(this).apply {
+                        isClickable = true
+                        setOnClickListener {
+                            haptic(it)
+                            pick(col)
+                            hexField.setText("")
+                            paint()
+                            refresh()
+                        }
+                    }
+                    if (col == null) sw.addView(mono(10f, p.fg, true).apply {
+                        text = L.t("th_auto")
+                        gravity = Gravity.CENTER
+                    }, FrameLayout.LayoutParams(MATCH, MATCH))
+                    views.add(Pair(sw, col))
+                    row.addView(sw, llp(if (col == null) dp(56) else dp(40), dp(40)).apply { rightMargin = dp(8) })
+                }
+                c.addView(HorizontalScrollView(this).apply {
+                    isHorizontalScrollBarEnabled = false
+                    overScrollMode = View.OVER_SCROLL_NEVER
+                    addView(row)
+                })
+                val hexRow = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    setPadding(dp(20), dp(10), dp(20), 0)
+                }
+                hexRow.addView(mono(10.5f, p.fg3).apply { text = L.t("th_hex") }, llp(0, WRAP, 1f))
+                hexField = EditText(this).apply {
+                    hint = current()?.let { Themes.hex(it) } ?: "#RRGGBB"
+                    setHintTextColor(p.fg3)
+                    setTextColor(p.fg)
+                    typeface = tfMono
+                    textSize = 14f
+                    isSingleLine = true
+                    inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                    background = box(p.bg, p.line)
+                    setPadding(dp(12), 0, dp(12), 0)
+                    addTextChangedListener(object : TextWatcher {
+                        override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, cnt: Int) {}
+                        override fun onTextChanged(s: CharSequence?, a: Int, b: Int, cnt: Int) {}
+                        override fun afterTextChanged(s: Editable?) {
+                            val parsed = Themes.parseHex(s?.toString() ?: "") ?: return
+                            pick(parsed)
+                            paint()
+                            refresh()
+                        }
+                    })
+                }
+                hexRow.addView(hexField, llp(dp(130), dp(42)))
+                c.addView(hexRow)
+                paint()
+            }
+
+            colorRow(L.t("th_bg"), Themes.bgSwatches, { bg }) { col -> if (col != null) bg = col }
+            colorRow(L.t("th_fg"), listOf<Int?>(null) + Themes.fgSwatches, { fg }) { col -> fg = col }
+            colorRow(L.t("th_accent"), Themes.accentSwatches, { accent }) { col -> if (col != null) accent = col }
+
+            val actions = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(dp(20), dp(32), dp(20), 0)
+            }
+            actions.addView(mono(12.5f, p.fg, true).apply {
+                text = L.t("th_reset")
+                gravity = Gravity.CENTER
+                background = pressable(box(p.bg, p.fg))
+                isClickable = true
+                setOnClickListener {
+                    d.dismiss()
+                    Store.saveCustom(this@MainActivity, Themes.dark.bg, null, 0xFF39FF6A.toInt())
+                    prefs.edit().putInt("theme", Themes.SYSTEM).apply()
+                    Widget.updateAll(this@MainActivity)
+                    settings.dismiss()
+                    recreate()
+                }
+            }, llp(0, dp(50), 1f).apply { rightMargin = dp(10) })
+            actions.addView(mono(12.5f, p.onAccent, true).apply {
+                text = L.t("th_save")
+                gravity = Gravity.CENTER
+                background = pressable(box(p.accent))
+                isClickable = true
+                setOnClickListener {
+                    Store.saveCustom(this@MainActivity, bg, fg, accent)
+                    Widget.updateAll(this@MainActivity)
+                    d.dismiss()
+                    settings.dismiss()
+                    recreate()
+                }
+            }, llp(0, dp(50), 1.6f))
+            c.addView(actions)
+            refresh()
         }
         dialog.show()
     }

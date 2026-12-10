@@ -22,6 +22,14 @@
 
 The app has no backend, no ads and no trackers. Data is loaded directly from the public CTFtime API, and the last downloaded schedule is stored on the phone, so it also works offline.
 
+## // What's new in 3.3
+
+- Six ready-made themes besides light and dark: Terminal, Amber, Neon, Ice, Paper and Ruby
+- Your own theme: pick the background, text and accent colors from a palette or type any HEX code
+- A live preview shows the result before you save, and a warning appears if the text gets hard to read
+- The accent color is used for countdowns, stats, the selected tab and day, buttons and the TOP badge
+- The chosen theme is saved and also applies to the widgets
+
 ## // What's new in 3.2
 
 - Widgets now show your saved events as a queue, in order of start time
@@ -65,6 +73,7 @@ New versions install over old ones. Saved events and settings are kept.
 
 **Interface**
 - Dark and light themes, or follow the system
+- Six ready-made color themes and a custom theme editor with live preview
 - Ukrainian, Russian and English, switchable in Settings
 - Adapts to small phones, tablets and landscape mode
 - Pull the list down to refresh
